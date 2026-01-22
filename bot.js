@@ -5,7 +5,7 @@ const { Client, GatewayIntentBits } = require('discord.js');
 const app = express();
 app.use(express.json());
 
-// Discord bot token and guild ID from your .env file
+// Discord bot token and guild ID
 const DISCORD_BOT_TOKEN = process.env.DISCORD_BOT_TOKEN;
 const GUILD_ID = process.env.GUILD_ID;
 
@@ -46,7 +46,7 @@ const countryToTimezone = {
   SG: "AEST", TH: "AEST", TJ: "GMT", TM: "GMT", TW: "AEST", UZ: "GMT", VN: "AEST", YE: "GMT"
 };
 
-// Timezone role IDs - replace these with your actual Discord role IDs
+// Timezone role IDs
 const timezoneRoles = {
   GMT: "1355249922546335764",
   EST: "1355249948089647154",
@@ -74,10 +74,6 @@ app.post('/assign-role', async (req, res) => {
   try {
     const guild = await client.guilds.fetch(GUILD_ID);
 
-    // ** IMPORTANT: You need a way to map RobloxUserId to DiscordUserId **
-    // For example, maintain a database or request user link beforehand
-    // For this example, let's assume robloxUserId == discordUserId for simplicity
-    // You **must** replace this logic with your actual linking system
     const discordUserId = robloxUserId;
 
     const member = await guild.members.fetch(discordUserId);
